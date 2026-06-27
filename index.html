@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIPO AGENT — Move beyond AI coding to agentic engineering</title>
+  <meta name="description" content="LIPO AGENT helps developers and teams do their best work: turn prompts into executable specs, validate code correctness, and build across large codebases with parallel agents." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #1a1a1a;
+      --purple: #7c3aed;
+      --purple-light: #9d5df0;
+      --purple-dim: #4c1d95;
+      --purple-glow: rgba(124, 58, 237, 0.25);
+      --white: #ffffff;
+      --gray-1: #a1a1aa;
+      --gray-2: #71717a;
+      --gray-3: #3f3f46;
+      --gray-4: #27272a;
+      --border: rgba(255,255,255,0.08);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+    .nav-logo .logo-icon {
+      width: 28px; height: 28px;
+      background: var(--purple);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.1rem;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      color: var(--gray-1);
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+      display: flex; align-items: center; gap: 3px;
+    }
+    .nav-links li a:hover { color: var(--white); background: var(--bg3); }
+
+    .nav-links li a .arrow {
+      font-size: 9px;
+      opacity: 0.6;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-search {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 10px;
+      border: 1px solid var(--gray-3);
+      border-radius: 7px;
+      background: var(--bg3);
+      color: var(--gray-1);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .btn-search:hover { border-color: var(--gray-2); }
+    .btn-search kbd {
+      background: var(--gray-4);
+      border: 1px solid var(--gray-3);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.72rem;
+      font-family: var(--mono);
+    }
+
+    .btn-signin {
+      padding: 6px 14px;
+      border: 1px solid var(--gray-3);
+      border-radius: 7px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--white);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-signin:hover { border-color: var(--gray-2); background: var(--bg3); }
+
+    .btn-primary {
+      padding: 6px 14px;
+      background: var(--white);
+      color: #000;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+
+    /* ── HERO ── */
+    .hero {
+      padding-top: 120px;
+      padding-bottom: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 3rem;
+      padding: 0 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-left { max-width: 640px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      background: rgba(124, 58, 237, 0.15);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: #c4b5fd;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple-light); }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .accent { color: var(--purple-light); }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--gray-1);
+      line-height: 1.75;
+      margin-bottom: 2.2rem;
+      max-width: 560px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--purple);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .cta-download:hover { background: var(--purple-light); transform: translateY(-1px); }
+
+    .cta-cli {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--gray-3);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .cta-cli:hover { border-color: var(--gray-2); }
+
+    .cta-cli code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--gray-1);
+      background: var(--bg3);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .cta-copy {
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--gray-3);
+      border-radius: 5px;
+      background: var(--bg3);
+      cursor: pointer;
+      color: var(--gray-1);
+      font-size: 11px;
+      transition: border-color 0.15s;
+    }
+    .cta-copy:hover { border-color: var(--gray-2); color: var(--white); }
+
+    .cta-watch {
+      font-size: 0.88rem;
+      color: var(--gray-1);
+      display: flex; align-items: center; gap: 5px;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .cta-watch:hover { color: var(--white); }
+
+    /* ── WHAT'S NEW PANEL ── */
+    .whats-new {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg2);
+      padding: 1.2rem;
+      height: fit-content;
+    }
+
+    .wn-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--purple-light);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .wn-header .wn-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple-light); }
+
+    .wn-items { display: flex; flex-direction: column; }
+
+    .wn-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--gray-1);
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .wn-item:last-child { border-bottom: none; }
+    .wn-item:hover { color: var(--white); }
+
+    /* ── PRODUCT SHOWCASE ── */
+    .showcase {
+      margin-top: 3.5rem;
+      padding: 0 2rem;
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .showcase-wrap {
+      background: linear-gradient(135deg, #1a0a2e 0%, #0d1117 40%, #0d1117 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase-wrap::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 200px;
+      background: radial-gradient(ellipse, rgba(124,58,237,0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .showcase-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .showcase-card:hover { border-color: rgba(124,58,237,0.4); transform: translateY(-2px); }
+
+    .sc-preview {
+      height: 140px;
+      background: linear-gradient(135deg, #1e1e2e, #13131f);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sc-preview .play-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .sc-preview .play-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .sc-code {
+      padding: 8px;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--gray-1);
+      line-height: 1.5;
+    }
+    .sc-code .kw { color: #c084fc; }
+    .sc-code .str { color: #86efac; }
+    .sc-code .fn { color: #7dd3fc; }
+    .sc-code .cm { color: var(--gray-3); }
+
+    .sc-footer {
+      padding: 0.7rem 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gray-1);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sc-footer a { color: var(--gray-1); transition: color 0.15s; }
+    .sc-footer a:hover { color: var(--white); }
+    .sc-footer .arrow { font-size: 12px; }
+
+    /* ── FEATURES SECTION ── */
+    .features {
+      padding: 8rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--purple-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--purple-light);
+    }
+
+    .features h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .features .subtitle {
+      font-size: 1rem;
+      color: var(--gray-1);
+      max-width: 520px;
+      margin-bottom: 3.5rem;
+      line-height: 1.7;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .feature-item {
+      padding: 2rem;
+      background: var(--bg2);
+      transition: background 0.2s;
+      position: relative;
+    }
+    .feature-item:hover { background: var(--bg3); }
+
+    .feature-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(124, 58, 237, 0.15);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      margin-bottom: 1rem;
+    }
+
+    .feature-item h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-item p {
+      font-size: 0.84rem;
+      color: var(--gray-1);
+      line-height: 1.65;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+    }
+
+    .stats-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--white), var(--purple-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-item p {
+      font-size: 0.84rem;
+      color: var(--gray-2);
+      margin-top: 0.3rem;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how {
+      padding: 8rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .how-step {
+      position: relative;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg2);
+      transition: border-color 0.2s;
+    }
+    .how-step:hover { border-color: rgba(124,58,237,0.35); }
+
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--purple-light);
+      margin-bottom: 1rem;
+    }
+
+    .how-step h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .how-step p { font-size: 0.84rem; color: var(--gray-1); line-height: 1.65; }
+
+    /* ── PRICING ── */
+    .pricing {
+      padding: 8rem 2rem;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+
+    .pricing-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      background: var(--bg);
+      transition: border-color 0.2s;
+    }
+    .price-card:hover { border-color: rgba(124,58,237,0.35); }
+    .price-card.featured {
+      border-color: var(--purple);
+      background: linear-gradient(135deg, rgba(124,58,237,0.08) 0%, var(--bg) 100%);
+    }
+
+    .price-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      background: var(--purple);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .price-name { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .price-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 0.25rem;
+    }
+    .price-amount sup { font-size: 1.2rem; vertical-align: top; margin-top: 0.5rem; }
+    .price-period { font-size: 0.8rem; color: var(--gray-2); margin-bottom: 1.5rem; }
+
+    .price-divider { height: 1px; background: var(--border); margin-bottom: 1.5rem; }
+
+    .price-features { list-style: none; margin-bottom: 1.5rem; }
+    .price-features li {
+      font-size: 0.84rem;
+      color: var(--gray-1);
+      padding: 6px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .price-features li::before { content: '✓'; color: var(--purple-light); font-weight: 700; flex-shrink: 0; }
+
+    .price-cta {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .price-cta.outline {
+      background: transparent;
+      border: 1px solid var(--gray-3);
+      color: var(--white);
+    }
+    .price-cta.outline:hover { border-color: var(--gray-2); }
+    .price-cta.filled {
+      background: var(--purple);
+      border: none;
+      color: var(--white);
+    }
+    .price-cta.filled:hover { opacity: 0.85; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(124,58,237,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .cta-banner p {
+      font-size: 1rem;
+      color: var(--gray-1);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+
+    .cta-banner-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 4rem 2rem 3rem;
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand .nav-logo { margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.84rem; color: var(--gray-2); line-height: 1.7; max-width: 260px; }
+
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.55rem; }
+    .footer-col ul li a {
+      font-size: 0.84rem;
+      color: var(--gray-2);
+      transition: color 0.15s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p { font-size: 0.8rem; color: var(--gray-3); }
+
+    .footer-founder {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--gray-2);
+    }
+    .footer-founder a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--purple-light);
+      transition: color 0.15s;
+      font-weight: 500;
+    }
+    .footer-founder a:hover { color: var(--white); }
+
+    .x-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px; height: 18px;
+      background: var(--white);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #000;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+    }
+    .social-links a {
+      display: flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--gray-2);
+      font-size: 14px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .social-links a:hover { color: var(--white); border-color: var(--gray-3); }
+
+    /* ── TERMINAL ANIMATION ── */
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .cursor { display: inline-block; animation: blink 1s step-end infinite; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 0.82rem;
+      color: var(--white);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE NAV ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+    }
+    .hamburger span {
+      width: 22px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .btn-search { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .whats-new { display: none; }
+      .showcase-wrap { grid-template-columns: 1fr 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .how-steps { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .showcase-wrap { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+      nav { padding: 0 1rem; }
+      .hero-inner { padding: 0 1rem; }
+      .stat-item h3 { font-size: 2rem; }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gray-4); border-radius: 3px; }
+
+    /* Fade in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeUp 0.6s ease forwards; }
+    .fade-in-delay-1 { animation-delay: 0.1s; opacity: 0; animation: fadeUp 0.6s 0.1s ease forwards; }
+    .fade-in-delay-2 { animation-delay: 0.2s; opacity: 0; animation: fadeUp 0.6s 0.2s ease forwards; }
+    .fade-in-delay-3 { animation-delay: 0.3s; opacity: 0; animation: fadeUp 0.6s 0.3s ease forwards; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="logo-icon">⚡</div>
+    LIPO AGENT
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#features">FEATURES</a></li>
+    <li><a href="#how">HOW IT WORKS</a></li>
+    <li><a href="#pricing">PRICING</a></li>
+    <li><a href="#docs">DOCS</a></li>
+    <li><a href="#">COMMUNITY <span class="arrow">▾</span></a></li>
+    <li><a href="#">RESOURCES <span class="arrow">▾</span></a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="btn-search" onclick="document.querySelector('.hero h1').scrollIntoView({behavior:'smooth'})">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Search
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button class="btn-signin">SIGN IN</button>
+    <button class="btn-primary">GET STARTED</button>
+    <div class="hamburger" onclick="this.classList.toggle('active')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left fade-in">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Now in Public Beta — Try it free
+      </div>
+
+      <h1>
+        Move beyond AI coding<br />
+        to <span class="accent">agentic engineering</span>
+      </h1>
+
+      <p>
+        LIPO AGENT helps developers and teams do their best work: turn prompts into
+        executable specs, validate code correctness to find bugs unit tests miss,
+        and build across large codebases with parallel agents that learn from
+        every session.
+      </p>
+
+      <div class="hero-ctas">
+        <button class="cta-download" onclick="showToast('Downloading LIPO AGENT...')">
+          ⚡ Launch Agent <span>▾</span>
+        </button>
+
+        <div style="display:flex;align-items:center;gap:6px">
+          <button class="cta-cli">
+            Install CLI <code id="cmd-text">curl -fsSL https://lipoagent.io/install</code>
+          </button>
+          <div class="cta-copy" onclick="copyCmd()" title="Copy command">⧉</div>
+        </div>
+
+        <a class="cta-watch" href="#">
+          ▶ Watch demo &rsaquo;
+        </a>
+      </div>
+    </div>
+
+    <!-- What's New Panel -->
+    <aside class="whats-new fade-in-delay-2">
+      <div class="wn-header">
+        <span class="wn-dot"></span> WHAT'S NEW
+      </div>
+      <div class="wn-items">
+        <div class="wn-item">Schedule recurring tasks on the web</div>
+        <div class="wn-item">Mobile app early access</div>
+        <div class="wn-item">LIPO AGENT Pro Store</div>
+        <div class="wn-item">Pro Max tier ($100/month)</div>
+        <div class="wn-item">Multi-repo parallel builds now GA</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Product Showcase -->
+  <div class="showcase">
+    <div class="showcase-wrap">
+
+      <div class="showcase-card">
+        <div class="sc-preview">
+          <pre class="sc-code" style="font-size:0.6rem;padding:8px;">
+<span class="kw">agent</span> <span class="fn">analyze</span>(<span class="str">"auth"</span>)
+<span class="cm">// scanning 847 files...</span>
+<span class="kw">found</span> <span class="str">3 critical</span> issues
+<span class="fn">auto-fixing</span>() <span class="cm">→ done</span>
+          </pre>
+          <button class="play-btn" style="position:absolute;right:10px;bottom:10px;">▶</button>
+        </div>
+        <div class="sc-footer">
+          <a href="#">IDE &rsaquo;</a>
+        </div>
+      </div>
+
+      <div class="showcase-card">
+        <div class="sc-preview">
+          <pre class="sc-code" style="font-size:0.6rem;padding:8px;">
+<span class="cm">// LIPO AGENT Web</span>
+<span class="kw">session</span>: <span class="str">auth-refactor</span>
+<span class="fn">tasks</span>: [
+  <span class="str">"Fix JWT expiry"</span>
+  <span class="str">"Add 2FA flow"</span>
+]
+<span class="kw">status</span>: <span class="fn">running</span>...
+          </pre>
+          <button class="play-btn" style="position:absolute;right:10px;bottom:10px;">▶</button>
+        </div>
+        <div class="sc-footer">
+          <a href="#">WEB &rsaquo;</a>
+        </div>
+      </div>
+
+      <div class="showcase-card">
+        <div class="sc-preview">
+          <pre class="sc-code" style="font-size:0.6rem;padding:8px;">
+$ <span class="fn">lipo</span> run --spec auth.md
+<span class="cm"># parsing spec...</span>
+<span class="kw">Spawning</span> 4 agents
+<span class="str">agent[1]</span>: routes ✓
+<span class="str">agent[2]</span>: tests  ✓
+          </pre>
+          <button class="play-btn" style="position:absolute;right:10px;bottom:10px;">▶</button>
+        </div>
+        <div class="sc-footer">
+          <a href="#">CLI &rsaquo;</a>
+        </div>
+      </div>
+
+      <div class="showcase-card">
+        <div class="sc-preview">
+          <pre class="sc-code" style="font-size:0.6rem;padding:8px;">
+<span class="cm">// Mobile Agent</span>
+<span class="fn">lipo</span>.<span class="kw">connect</span>()
+<span class="str">"Tap to prompt"</span>
+<span class="kw">voice</span>: enabled ✓
+<span class="fn">reviewing</span> PR #42...
+          </pre>
+          <button class="play-btn" style="position:absolute;right:10px;bottom:10px;">▶</button>
+        </div>
+        <div class="sc-footer">
+          <a href="#">MOBILE &rsaquo;</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FEATURES ── -->
+<section class="features" id="features">
+  <div class="section-label">Features</div>
+  <h2>Everything you need to build<br />with intelligent agents</h2>
+  <p class="subtitle">
+    LIPO AGENT brings agentic workflows directly into your development process —
+    from spec generation to parallel execution across your entire codebase.
+  </p>
+
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">📋</div>
+      <h3>Spec Generation</h3>
+      <p>Turn natural language prompts into structured, executable specifications that agents can act on reliably.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔍</div>
+      <h3>Code Validation</h3>
+      <p>Find bugs that unit tests miss. LIPO AGENT validates correctness across your entire codebase automatically.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">⚡</div>
+      <h3>Parallel Agents</h3>
+      <p>Spawn multiple agents that work simultaneously on different parts of your codebase for maximum speed.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🧠</div>
+      <h3>Session Memory</h3>
+      <p>Agents learn from every session. Context, decisions, and patterns are preserved across your entire project.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔗</div>
+      <h3>Cross-repo Builds</h3>
+      <p>Build and validate changes across multiple repositories simultaneously with intelligent dependency tracking.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🛡️</div>
+      <h3>Security Scanning</h3>
+      <p>Automated security analysis runs with every agent session to catch vulnerabilities before they ship.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── STATS ── -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <h3>10x</h3>
+      <p>Faster code review with parallel agents</p>
+    </div>
+    <div class="stat-item">
+      <h3>98%</h3>
+      <p>Bug detection rate vs manual review</p>
+    </div>
+    <div class="stat-item">
+      <h3>500K+</h3>
+      <p>Developers using LIPO AGENT globally</p>
+    </div>
+    <div class="stat-item">
+      <h3>4.9★</h3>
+      <p>Average rating from verified users</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how" id="how">
+  <div class="section-label">How it works</div>
+  <h2>From prompt to production<br />in minutes</h2>
+  <p class="subtitle">
+    LIPO AGENT transforms how you interact with your codebase — no more context switching, no more tedious reviews.
+  </p>
+
+  <div class="how-steps">
+    <div class="how-step">
+      <div class="step-num">01</div>
+      <h3>Describe your task</h3>
+      <p>Write a natural language prompt describing what you want to build, fix, or refactor. LIPO AGENT understands context.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">02</div>
+      <h3>Agent generates a spec</h3>
+      <p>The agent converts your prompt into a structured specification, breaking down work into atomic, executable steps.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">03</div>
+      <h3>Parallel execution</h3>
+      <p>Multiple agents work across your codebase simultaneously, validating each change against your spec and existing tests.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── PRICING ── -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label">Pricing</div>
+    <h2>Simple, transparent pricing</h2>
+    <p class="subtitle">Start free. Scale when you're ready. No credit card required.</p>
+
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="price-name">Starter</div>
+        <div class="price-amount"><sup>$</sup>0</div>
+        <div class="price-period">Free forever</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Up to 3 agent sessions / day</li>
+          <li>Single-repo support</li>
+          <li>Web IDE access</li>
+          <li>Community support</li>
+          <li>Basic spec generation</li>
+        </ul>
+        <button class="price-cta outline" onclick="showToast('Redirecting to signup...')">Get started free</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-badge">MOST POPULAR</div>
+        <div class="price-name">Pro</div>
+        <div class="price-amount"><sup>$</sup>19</div>
+        <div class="price-period">per month / per user</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Unlimited agent sessions</li>
+          <li>Multi-repo & parallel agents</li>
+          <li>Session memory (30 days)</li>
+          <li>Priority email support</li>
+          <li>Advanced spec generation</li>
+          <li>Security scanning</li>
+          <li>CLI access</li>
+        </ul>
+        <button class="price-cta filled" onclick="showToast('Starting Pro trial...')">Start 14-day trial</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-name">Pro Max</div>
+        <div class="price-amount"><sup>$</sup>100</div>
+        <div class="price-period">per month / per user</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Everything in Pro</li>
+          <li>Unlimited parallel agents (up to 16)</li>
+          <li>Permanent session memory</li>
+          <li>Dedicated Slack support</li>
+          <li>Custom agent personas</li>
+          <li>Enterprise SSO</li>
+          <li>SLA guarantee</li>
+        </ul>
+        <button class="price-cta outline" onclick="showToast('Contacting sales...')">Contact sales</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── CTA BANNER ── -->
+<section class="cta-banner">
+  <h2>Ready to engineer with agents?</h2>
+  <p>Join 500,000+ developers who build faster, ship smarter, and catch more bugs with LIPO AGENT.</p>
+  <div class="cta-banner-btns">
+    <button class="cta-download" onclick="showToast('Starting your free session...')">⚡ Start free — no card needed</button>
+    <button class="cta-cli" onclick="showToast('Redirecting to docs...')">Read the docs &rsaquo;</button>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:1rem;">
+          <div class="logo-icon">⚡</div>
+          LIPO AGENT
+        </div>
+        <p>Agentic engineering for developers and teams who want to move faster without breaking things.</p>
+        <br/>
+        <div class="social-links">
+          <a href="https://x.com/seinoxbe" target="_blank" rel="noopener" title="Follow on X">✕</a>
+          <a href="#" title="GitHub">⌥</a>
+          <a href="#" title="Discord">◈</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">IDE</a></li>
+          <li><a href="#">CLI</a></li>
+          <li><a href="#">Web</a></li>
+          <li><a href="#">Mobile</a></li>
+          <li><a href="#">Enterprise</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#" id="docs">Documentation</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="https://x.com/seinoxbe" target="_blank" rel="noopener">X / Twitter</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 LIPO AGENT. All rights reserved.</p>
+
+      <div class="footer-founder">
+        Built by founder
+        <a href="https://x.com/seinoxbe" target="_blank" rel="noopener">
+          <span class="x-icon">✕</span>
+          @seinoxbe
+        </a>
+      </div>
+
+      <p style="font-size:0.75rem;color:var(--gray-3);">v1.0.0-beta</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+
+<script>
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function copyCmd() {
+    const cmd = document.getElementById('cmd-text').textContent;
+    navigator.clipboard.writeText(cmd).then(() => {
+      showToast('Command copied to clipboard!');
+    }).catch(() => {
+      showToast('Copy manually: ' + cmd);
+    });
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-item, .how-step, .price-card, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // Typed terminal animation in showcase
+  const lines = [
+    '> lipo run --spec feature.md',
+    '> Spawning 4 parallel agents...',
+    '> agent[1]: ✓ routes done',
+    '> agent[2]: ✓ tests passing',
+    '> agent[3]: ✓ security clear',
+    '> Build complete in 8.2s',
+  ];
+</script>
+
+</body>
+</html>
